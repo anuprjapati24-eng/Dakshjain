@@ -61,7 +61,14 @@ return [
         'category'    => 'vice-president',
         'title'       => 'Shri Jagdeep Dhankhar',
         'designation' => 'Hon’ble Former Vice President of India',
-        'photos'      => [],
+        'summary'     => 'Daksh Jain’s meeting with Shri Jagdeep Dhankhar, Hon’ble Former Vice President of India.',
+        'photos'      => [
+            // Source: President/WhatsApp Image 2026-11-16 at 12.16.55 PM.jpeg (identified by the site owner)
+            [
+                'src' => 'assets/images/albums/vice-president-jagdeep-dhankhar/vice-president-jagdeep-dhankhar-1',
+                'alt' => 'Meeting with Shri Jagdeep Dhankhar in his office, seated between two national flags, with two guests on the sofa',
+            ],
+        ],
     ],
     [
         'slug'        => 'vice-president-c-p-radhakrishnan',
