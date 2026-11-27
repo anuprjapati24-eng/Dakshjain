@@ -53,7 +53,18 @@ return [
         'category'    => 'vice-president',
         'title'       => 'Shri M. Venkaiah Naidu',
         'designation' => 'Hon’ble Former Vice President of India',
-        'photos'      => [],
+        'summary'     => 'Daksh Jain’s meetings with Shri M. Venkaiah Naidu, Hon’ble Former Vice President of India.',
+        'photos'      => [
+            // Sources: President/WhatsApp Image 2026-11-16 at 12.15.34 PM.jpeg and 12.15.43 PM.jpeg (identified by the site owner)
+            [
+                'src' => 'assets/images/albums/vice-president-m-venkaiah-naidu/vice-president-m-venkaiah-naidu-1',
+                'alt' => 'Meeting with Shri M. Venkaiah Naidu in his office, standing beside his desk',
+            ],
+            [
+                'src' => 'assets/images/albums/vice-president-m-venkaiah-naidu/vice-president-m-venkaiah-naidu-2',
+                'alt' => 'Guests greeting Shri M. Venkaiah Naidu at a reception in a pillared hall',
+            ],
+        ],
     ],
     [
         'slug'        => 'vice-president-jagdeep-dhankhar',
