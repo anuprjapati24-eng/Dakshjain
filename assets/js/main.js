@@ -221,6 +221,105 @@
         });
     });
 
+    /* Full-size photo viewer for gallery thumbnails ([data-lightbox] links inside a
+       [data-lightbox-group]). Without JavaScript, or without <dialog>, the links
+       simply open the image. Arrow keys and swipes move between photographs. */
+    var lightboxGroups = document.querySelectorAll('[data-lightbox-group]');
+
+    if (lightboxGroups.length && typeof HTMLDialogElement === 'function') {
+        var box = document.createElement('dialog');
+        box.className = 'lightbox';
+        box.setAttribute('aria-label', 'Photograph viewer');
+        box.innerHTML =
+            '<div class="lightbox__bar">' +
+                '<span class="lightbox__counter" aria-live="polite" data-lb-counter></span>' +
+                '<button class="lightbox__button" type="button" aria-label="Close viewer" data-lb-close><i class="bi bi-x-lg" aria-hidden="true"></i></button>' +
+            '</div>' +
+            '<div class="lightbox__stage">' +
+                '<button class="lightbox__button lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photograph" data-lb-prev><i class="bi bi-arrow-left" aria-hidden="true"></i></button>' +
+                '<img class="lightbox__image" alt="" data-lb-image>' +
+                '<button class="lightbox__button lightbox__nav lightbox__nav--next" type="button" aria-label="Next photograph" data-lb-next><i class="bi bi-arrow-right" aria-hidden="true"></i></button>' +
+            '</div>' +
+            '<p class="lightbox__caption" data-lb-caption></p>';
+        document.body.appendChild(box);
+
+        var lbImage = box.querySelector('[data-lb-image]');
+        var lbCounter = box.querySelector('[data-lb-counter]');
+        var lbCaption = box.querySelector('[data-lb-caption]');
+        var lbPrev = box.querySelector('[data-lb-prev]');
+        var lbNext = box.querySelector('[data-lb-next]');
+        var lbLinks = [];
+        var lbIndex = 0;
+        var lbOpener = null;
+
+        var lbShow = function (index) {
+            lbIndex = (index + lbLinks.length) % lbLinks.length;
+            var link = lbLinks[lbIndex];
+            var thumb = link.querySelector('img');
+            lbImage.src = link.getAttribute('href');
+            lbImage.alt = thumb ? thumb.alt : '';
+            lbCaption.textContent = link.getAttribute('data-caption') || (thumb ? thumb.alt : '');
+            lbCounter.textContent = (lbIndex + 1) + ' / ' + lbLinks.length;
+            lbPrev.hidden = lbNext.hidden = lbLinks.length < 2;
+            // Load the neighbours so moving through the gallery feels immediate.
+            if (lbLinks.length > 1) {
+                [lbIndex + 1, lbIndex - 1].forEach(function (n) {
+                    new Image().src = lbLinks[(n + lbLinks.length) % lbLinks.length].getAttribute('href');
+                });
+            }
+        };
+
+        var lbClose = function () {
+            if (box.open) { box.close(); }
+        };
+
+        box.addEventListener('close', function () {
+            document.body.classList.remove('lightbox-open');
+            lbImage.removeAttribute('src');
+            if (lbOpener) { lbOpener.focus(); }
+        });
+
+        lightboxGroups.forEach(function (group) {
+            var links = Array.prototype.slice.call(group.querySelectorAll('[data-lightbox]'));
+            links.forEach(function (link, index) {
+                link.addEventListener('click', function (event) {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) { return; }
+                    event.preventDefault();
+                    lbLinks = links;
+                    lbOpener = link;
+                    lbShow(index);
+                    box.showModal();
+                    document.body.classList.add('lightbox-open');
+                });
+            });
+        });
+
+        box.querySelector('[data-lb-close]').addEventListener('click', lbClose);
+        lbPrev.addEventListener('click', function () { lbShow(lbIndex - 1); });
+        lbNext.addEventListener('click', function () { lbShow(lbIndex + 1); });
+
+        // A click on the dark surround (not the photograph or a button) closes the viewer.
+        box.addEventListener('click', function (event) {
+            if (event.target === box || event.target.classList.contains('lightbox__stage')) { lbClose(); }
+        });
+
+        box.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft' && lbLinks.length > 1) { lbShow(lbIndex - 1); }
+            if (event.key === 'ArrowRight' && lbLinks.length > 1) { lbShow(lbIndex + 1); }
+        });
+
+        var touchX = null;
+        box.addEventListener('touchstart', function (event) {
+            touchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+        }, { passive: true });
+        box.addEventListener('touchend', function (event) {
+            if (touchX === null || lbLinks.length < 2) { return; }
+            var dx = event.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 50) { lbShow(lbIndex + (dx < 0 ? 1 : -1)); }
+            touchX = null;
+        }, { passive: true });
+    }
+
     /* Move focus to a form result message so it is announced and visible.
        Done after load because the browser resets focus when it scrolls to the #fragment. */
     var result = document.querySelector('[data-focus]');

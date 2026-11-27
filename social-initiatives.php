@@ -29,7 +29,10 @@ $principles = [
 
 $cta_heading = 'Continue Exploring';
 $cta_text    = 'Read about Daksh’s public-service experience and his background.';
-$cta_links   = [['Public Service', 'public-service'], ['About Daksh Jain', 'about'], ['Contact', 'contact']];
+$cta_links   = [['Public Service', 'public-service'], ['Meetings & Dignitaries', 'meetings'], ['About Daksh Jain', 'about'], ['Contact', 'contact']];
+
+// Activities with photo galleries, from content/albums.php (group 'social').
+$activities = albums('social');
 
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/page-hero.php';
@@ -58,6 +61,20 @@ require __DIR__ . '/includes/page-hero.php';
         </div>
     </div>
 </section>
+
+<!-- Activities and events: cards open each activity's photo gallery -->
+<?php if ($activities): ?>
+<section class="section section--paper" id="activities" aria-labelledby="activities-heading">
+    <div class="container">
+        <div class="section__head reveal">
+            <p class="eyebrow">Activities &amp; Events</p>
+            <h2 class="section__title" id="activities-heading">Recent Activities</h2>
+            <p class="section__intro">Health camps, committee work and other public activities. Select an activity to see its photographs.</p>
+        </div>
+        <?php $album_cards = $activities; require __DIR__ . '/includes/album-cards.php'; ?>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- Beti Bachao, Beti Padhao -->
 <section class="section section--tint" aria-labelledby="beti-heading">

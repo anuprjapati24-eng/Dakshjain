@@ -68,6 +68,7 @@ $pages = [
     'parliament'        => ['label' => 'Parliament & Governance', 'file' => 'parliament-governance.php'],
     'articles'          => ['label' => 'Articles & Opinions',     'file' => 'articles.php'],
     'speeches'          => ['label' => 'Speeches',                'file' => 'speeches.php'],
+    'meetings'          => ['label' => 'Meetings & Dignitaries',  'file' => 'meetings-dignitaries.php'],
     'social'            => ['label' => 'Social Initiatives',      'file' => 'social-initiatives.php'],
     'media'             => ['label' => 'Media',                   'file' => 'media.php'],
     'projects'          => ['label' => 'Projects',                'file' => 'projects.php'],
@@ -75,6 +76,9 @@ $pages = [
     // Single article (article.php?slug=…). Not listed in navigation or the sitemap
     // on its own; while it is open, the Articles link is marked as the current section.
     'article'           => ['label' => 'Article',                 'file' => 'article.php', 'hidden' => true, 'parent' => 'articles'],
+    // Photo gallery of one album (gallery.php?album=…). Hidden like the article page;
+    // gallery.php sets its parent to Meetings & Dignitaries or Social Initiatives.
+    'gallery'           => ['label' => 'Photo Gallery',           'file' => 'gallery.php', 'hidden' => true, 'parent' => 'meetings'],
 ];
 
 /**
@@ -84,7 +88,7 @@ $pages = [
 $nav = [
     'home',
     'about',
-    ['label' => 'Public Life',        'items' => ['public-service', 'parliament', 'social']],
+    ['label' => 'Public Life',        'items' => ['public-service', 'parliament', 'meetings', 'social']],
     ['label' => 'Research & Writing', 'items' => ['policy-research', 'articles', 'speeches']],
     ['label' => 'Media & Projects',   'items' => ['media', 'projects']],
 ];
@@ -263,4 +267,70 @@ function contact_form_enabled(): bool
 {
     global $site;
     return $site['email'] !== '' && $site['contact_form'];
+}
+
+/**
+ * Photo albums from content/albums.php, optionally only one group
+ * ('meetings' or 'social'). Photos with an unusable path are dropped.
+ */
+function albums(?string $group = null): array
+{
+    $albums = [];
+    foreach (load_content('albums') as $album) {
+        if (!preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $album['slug'] ?? '')) {
+            continue;
+        }
+        if ($group !== null && ($album['group'] ?? '') !== $group) {
+            continue;
+        }
+        $album['photos'] = array_values(array_filter(
+            $album['photos'] ?? [],
+            fn ($photo) => preg_match('#^assets/images/albums/[a-z0-9/_-]+$#', $photo['src'] ?? '') === 1
+        ));
+        $albums[] = $album;
+    }
+    return $albums;
+}
+
+/** One album by its slug, or null. */
+function find_album(string $slug): ?array
+{
+    foreach (albums() as $album) {
+        if ($album['slug'] === $slug) {
+            return $album;
+        }
+    }
+    return null;
+}
+
+/** Link to an album's gallery page. */
+function album_url(array $album): string
+{
+    return 'gallery.php?album=' . $album['slug'];
+}
+
+/** Display parts of an album's date and venue, leaving out what is unknown. */
+function album_meta(array $album): array
+{
+    return array_values(array_filter([$album['date'] ?? '', $album['venue'] ?? '']));
+}
+
+/** "6 photographs", "1 photograph" or the placeholder wording. */
+function album_count(array $album): string
+{
+    $count = count($album['photos']);
+    return $count === 0 ? 'Photographs to be added' : $count . ' photograph' . ($count === 1 ? '' : 's');
+}
+
+/** Initials of a name for the monogram placeholder, skipping honorifics: "Shri M. Venkaiah Naidu" → "MN". */
+function monogram(string $name): string
+{
+    $words = array_values(array_filter(
+        preg_split('/[\s.]+/', $name) ?: [],
+        fn ($word) => preg_match('/^[A-Za-z]/', $word) === 1 && !in_array(strtolower($word), ['shri', 'smt', 'dr', 'sri'], true)
+    ));
+    if (!$words) {
+        return '';
+    }
+    return strtoupper($words[0][0] . (count($words) > 1 ? end($words)[0] : ''));
 }

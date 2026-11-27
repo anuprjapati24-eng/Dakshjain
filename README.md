@@ -17,6 +17,8 @@ index.php                 Homepage (nine sections)
 about.php, public-service.php, policy-research.php,
 parliament-governance.php, social-initiatives.php
                           Content pages
+meetings-dignitaries.php  Meetings & Dignitaries: one photo gallery per dignitary
+gallery.php               One album's photo gallery (gallery.php?album=…), hidden from menus
 articles.php, speeches.php, media.php, projects.php
                           Listing pages; records come from content/
 contact.php               Contact details and contact form
@@ -24,7 +26,8 @@ robots.php, sitemap.php   Served as /robots.txt and /sitemap.xml through .htacce
 .htaccess                 Apache/LiteSpeed rules: blocked folders, rewrites, headers, caching
 content/
   articles.php, speeches.php, media.php, projects.php
-                          Records for the listing pages (currently empty)
+                          Records for the listing pages
+  albums.php              Photo albums: dignitary meetings and social-initiative activities
 includes/
   config.php              Site settings, page list, navigation groups, helpers
   head.php                <head>: title, description, canonical, Open Graph
@@ -38,6 +41,7 @@ includes/
   category-sections.php   Category structure for speeches, media and projects
   empty-state.php         Notice shown while a listing has no records
   carousel.php            Photo carousel (single photo or strip of equal cards)
+  album-cards.php         Cards linking to album galleries (dignitary profiles, activities)
   contact-handler.php     Contact form validation, CSRF and spam checks, sending
   footer.php              Footer; closes the document
   coming-soon.php         Template for a future page that is not yet built (unused)
@@ -45,7 +49,7 @@ includes/
                           left out of the sitemap and marked noindex.
 assets/
   css/style.css           Design tokens and all custom styles
-  js/main.js              Menu, dropdowns, reveal-on-scroll, back-to-top
+  js/main.js              Menu, dropdowns, reveal-on-scroll, back-to-top, photo viewer
   images/                 Local image copies
 ```
 
@@ -72,6 +76,15 @@ require __DIR__ . '/includes/footer.php';
 ```
 
 Then add it to `$pages` in `includes/config.php`, then to `$nav` (header) and `$footer_groups` in `includes/footer.php`.
+
+**Add a dignitary, an activity or photographs.** Albums live in `content/albums.php`; the fields are described at the top of the file. A meeting album names its `category` (`president`, `vice-president`, `prime-minister` or `ministers`, the last with a `subcategory` such as `union-ministers`); an activity uses `'group' => 'social'` and appears under Recent Activities on the Social Initiatives page. Each album gets a gallery page at `gallery.php?album=<slug>`; one without photos shows a placeholder and is marked noindex until photos are added. Photos go in `assets/images/albums/<slug>/` as two copies, `<slug>-N-1600.jpg` (full size, shown in the viewer) and `<slug>-N-600.jpg` (thumbnail):
+
+```bash
+sips -Z 1600 -s format jpeg -s formatOptions 82 original.jpeg --out assets/images/albums/<slug>/<slug>-2-1600.jpg
+sips -Z 600  -s format jpeg -s formatOptions 74 original.jpeg --out assets/images/albums/<slug>/<slug>-2-600.jpg
+```
+
+Then add `['src' => 'assets/images/albums/<slug>/<slug>-2', 'alt' => '…']` to the album's `photos`. Add only photographs whose subject has been confirmed.
 
 ## Configuration
 
@@ -106,7 +119,7 @@ Values that are not valid (a malformed URL or email, a non-`https` social link) 
 4. Confirm HTTPS works, HTTP redirects to it, and the `contact_session` cookie shows the Secure flag.
 5. Turn off public error display and set up error logging (see above).
 6. Re-run the checks: every page loads, no broken links or images, the form rejects bad input, keyboard navigation works.
-7. Open `/robots.txt` and `/sitemap.xml`; confirm the sitemap lists the eleven pages on the production domain and that page canonicals use it.
+7. Open `/robots.txt` and `/sitemap.xml`; confirm the sitemap lists the twelve pages (plus article and gallery pages) on the production domain and that page canonicals use it.
 8. Confirm `/includes/config.php`, `/content/articles.php`, `/README.md` and `/assets/images/daksh-real-images/` all return 403.
 9. Confirm every published photograph and caption has been approved, including the homepage portrait.
 10. Test on the production server itself, on a phone and a desktop browser.
@@ -135,6 +148,8 @@ To remove a photo from the site, delete its file from `gallery/`. Photos carry n
 | `secretariat-reflection-*` | Zoshua Colah | https://unsplash.com/photos/e3mU98_L2hU |
 | `research-reading-room-*` | Zoshua Colah | https://unsplash.com/photos/klbApl9mxr0 |
 
+`albums/` holds the photographs of the Meetings & Dignitaries and Social Initiatives galleries (see "Add a dignitary, an activity or photographs" above). The source file of each is noted beside its record in `content/albums.php`.
+
 `og-default.png` (1200 × 630) is the link-preview image: the name and tagline on navy, with no photograph. `favicon.svg` is a placeholder "DJ" monogram.
 
 On Apache/LiteSpeed, `.htaccess` blocks web access to `assets/images/daksh-real-images/`, so only the web-sized copies are served, not the full-size originals.
@@ -150,6 +165,8 @@ Needed from the site owner:
 - Dates and current/past status of the advisory committee memberships and the WCCB volunteer role. The pages use tense-neutral wording until confirmed.
 - Verified articles, speeches, media items and projects for the files in `content/`.
 - Real favicon or branding, if any.
+- Meetings & Dignitaries: photographs (and dates and venues) for the Vice Presidents, the Prime Minister and the Ministers & Other Dignitaries category; the date and venue of the meeting with the President; official portraits of the dignitaries, if they are to replace the monograms.
+- Social Initiatives: photographs, date and venue of the Airport Advisory Committee meeting at Goa Airport, and the exact date of the Arogya Health Mela.
 
 Not yet done:
 

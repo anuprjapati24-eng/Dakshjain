@@ -1,0 +1,118 @@
+<?php
+/**
+ * Photo albums: meetings with dignitaries (meetings-dignitaries.php) and
+ * social-initiative events (social-initiatives.php). Each album has its own
+ * gallery page, gallery.php?album=<slug>. Add verified details only; omit a
+ * field rather than guess it. Each record:
+ *
+ *   'slug'         required; lowercase-hyphenated, unique
+ *   'group'        required; 'meetings' or 'social'
+ *   'category'     meetings only; a key of $meeting_categories in meetings-dignitaries.php
+ *                  (president, vice-president, prime-minister, ministers)
+ *   'subcategory'  ministers only; a key of its 'groups' (union-ministers,
+ *                  cabinet-ministers, state-ministers, officials, eminent)
+ *   'title'        required; the dignitary's name or the event's title
+ *   'designation'  dignitary's designation (meetings)
+ *   'summary'      short description
+ *   'date'         as it should be displayed
+ *   'venue'
+ *   'portrait'     optional official portrait: a .jpg under assets/images/albums/
+ *                  (a monogram is shown without one)
+ *   'note'         optional remark shown on the gallery page
+ *   'photos'       list of photographs, in display order. Each:
+ *                    'src'      path without the size suffix; the folder holds
+ *                               <src>-600.jpg (thumbnail) and <src>-1600.jpg (full size)
+ *                    'alt'      description of the photograph
+ *                    'caption'  optional; shown under the photograph and in the viewer
+ *                  An album without photos shows a placeholder until they are added.
+ *
+ * Adding photographs: resize the original to 1600 px and 600 px on the longest
+ * side (see README, "Albums") and add an entry to 'photos'.
+ */
+
+return [
+    // ---------------------------------------------------------------- Meetings
+    [
+        'slug'        => 'president-droupadi-murmu',
+        'group'       => 'meetings',
+        'category'    => 'president',
+        'title'       => 'Smt. Droupadi Murmu',
+        'designation' => 'Hon’ble President of India',
+        'summary'     => 'Daksh Jain’s meeting with the Hon’ble President of India.',
+        'photos'      => [
+            // Source: President/WhatsApp Image 2026-11-16 at 12.23.45 PM.jpeg
+            [
+                'src' => 'assets/images/albums/president-droupadi-murmu/president-droupadi-murmu-1',
+                'alt' => 'Daksh Jain standing with President Droupadi Murmu and a guest holding a framed painting, beside the national flag',
+            ],
+        ],
+    ],
+    [
+        'slug'        => 'vice-president-m-venkaiah-naidu',
+        'group'       => 'meetings',
+        'category'    => 'vice-president',
+        'title'       => 'Shri M. Venkaiah Naidu',
+        'designation' => 'Hon’ble Former Vice President of India',
+        'photos'      => [],
+    ],
+    [
+        'slug'        => 'vice-president-jagdeep-dhankhar',
+        'group'       => 'meetings',
+        'category'    => 'vice-president',
+        'title'       => 'Shri Jagdeep Dhankhar',
+        'designation' => 'Hon’ble Former Vice President of India',
+        'photos'      => [],
+    ],
+    [
+        'slug'        => 'vice-president-c-p-radhakrishnan',
+        'group'       => 'meetings',
+        'category'    => 'vice-president',
+        'title'       => 'Shri C. P. Radhakrishnan',
+        'designation' => 'Hon’ble Vice President of India',
+        'photos'      => [],
+    ],
+    [
+        'slug'        => 'prime-minister-narendra-modi',
+        'group'       => 'meetings',
+        'category'    => 'prime-minister',
+        'title'       => 'Shri Narendra Modi',
+        'designation' => 'Hon’ble Prime Minister of India',
+        'photos'      => [],
+    ],
+
+    // ------------------------------------------------------- Social initiatives
+    [
+        'slug'    => 'arogya-health-mela',
+        'group'   => 'social',
+        'title'   => 'Free Arogya Health Mela',
+        'summary' => 'A free health check-up and wellness camp organised by Jain Arogya Naturocare Welfare Society (JANWS) on the occasion of the birthday of the Hon’ble Prime Minister, Shri Narendra Modi. The camp offered health screenings, including eye, sugar, cholesterol and haemoglobin tests, alongside a yoga session and a blood donation camp.',
+        'date'    => 'September 2026',
+        'venue'   => 'Jodhpur Officers’ Hostel, India Gate Circle, New Delhi',
+        'photos'  => [
+            // Sources: Arogye health mela/WhatsApp Image 2026-11-15 at 7.03.0x PM*.jpeg
+            // (two files in that folder were exact copies and are included once).
+            ['src' => 'assets/images/albums/arogya-health-mela/arogya-health-mela-1', 'alt' => 'Organisers holding a certificate in front of the Arogya Health Mela banner'],
+            ['src' => 'assets/images/albums/arogya-health-mela/arogya-health-mela-2', 'alt' => 'Health check-up desks in a conference hall beneath the Arogya Health Mela banner'],
+            ['src' => 'assets/images/albums/arogya-health-mela/arogya-health-mela-3', 'alt' => 'Camp team seated at the registration table with laptops, volunteers standing behind'],
+            ['src' => 'assets/images/albums/arogya-health-mela/arogya-health-mela-4', 'alt' => 'Doctors in white coats attending to visitors at the conference table'],
+            ['src' => 'assets/images/albums/arogya-health-mela/arogya-health-mela-5', 'alt' => 'A doctor examining a visitor at the camp’s consultation table'],
+            ['src' => 'assets/images/albums/arogya-health-mela/arogya-health-mela-6', 'alt' => 'Organisers and doctors standing together in front of the Arogya Health Mela banner'],
+        ],
+    ],
+    [
+        'slug'    => 'goa-airport-committee',
+        'group'   => 'social',
+        'title'   => 'Airport Advisory Committee — Goa Airport',
+        'summary' => 'The Airports Authority of India, Ministry of Civil Aviation, nominated Daksh Jain as a member of the Airport Advisory Committee and gave him charge of Goa Airport, as reported in Dainik Uday Vani.',
+        'venue'   => 'Goa Airport',
+        'note'    => 'Photographs of the Airport Advisory Committee meeting at Goa Airport will be added here. The press report of the nomination is shown meanwhile.',
+        'photos'  => [
+            // Source: Arogye health mela/WhatsApp Image 2026-11-15 at 7.12.18 PM.jpeg
+            [
+                'src'     => 'assets/images/albums/goa-airport-committee/goa-airport-committee-1',
+                'alt'     => 'Dainik Uday Vani clipping in Hindi with a photograph of Daksh Jain, headlined “Daksh Jain nominated member in the Ministry of Civil Aviation”',
+                'caption' => 'Press report, Dainik Uday Vani: nomination to the Airport Advisory Committee with charge of Goa Airport',
+            ],
+        ],
+    ],
+];

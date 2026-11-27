@@ -24,4 +24,9 @@ echo '<?xml version="1.0" encoding="UTF-8"?>', "\n";
   <url><loc><?= e(absolute_url(article_link($article)[0])) ?></loc></url>
 <?php endif; ?>
 <?php endforeach; ?>
+<?php foreach (albums() as $album): ?>
+<?php if ($album['photos']): ?>
+  <url><loc><?= e(absolute_url(album_url($album))) ?></loc></url>
+<?php endif; ?>
+<?php endforeach; ?>
 </urlset>

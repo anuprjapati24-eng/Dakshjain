@@ -5,7 +5,7 @@ defined('SITE_ROOT') || exit;
  */
 $footer_groups = [
     'Profile'            => ['home', 'about', 'contact'],
-    'Public Life'        => ['public-service', 'parliament', 'social'],
+    'Public Life'        => ['public-service', 'parliament', 'meetings', 'social'],
     'Research & Writing' => ['policy-research', 'articles', 'speeches'],
     'Media & Projects'   => ['media', 'projects'],
 ];
