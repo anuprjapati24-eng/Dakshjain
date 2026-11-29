@@ -2656,6 +2656,16 @@ a.speech-cover:hover .speech-cover__play,
     }
 }
 
+.gallery-page__subtitle {
+    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 1.25rem;
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-serif);
+    font-size: var(--h3);
+    font-weight: 500;
+    color: var(--navy);
+}
+
 .gallery-page__link .link-arrow {
     display: inline-flex;
     margin-top: 0.5rem;

@@ -81,23 +81,39 @@ require __DIR__ . '/includes/header.php';
         <?php endforeach; ?>
 
         <?php if ($album['photos']): ?>
-            <ul class="photo-grid photo-grid--count-<?= min(count($album['photos']), 3) ?><?= !empty($album['documents']) ? ' photo-grid--documents' : '' ?>" data-lightbox-group>
-                <?php foreach ($album['photos'] as $i => $photo): ?>
-                    <li class="photo-grid__item">
-                        <figure>
-                            <a class="photo-grid__link" href="<?= e($photo['src']) ?>-1600.jpg" data-lightbox data-caption="<?= e($photo['caption'] ?? '') ?>">
-                                <img src="<?= e($photo['src']) ?>-600.jpg" width="600" height="400"
-                                     <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>
-                                     alt="<?= e($photo['alt'] ?? '') ?>">
-                                <span class="photo-grid__zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                            </a>
-                            <?php if (!empty($photo['caption'])): ?>
-                                <figcaption class="photo-grid__caption"><?= e($photo['caption']) ?></figcaption>
-                            <?php endif; ?>
-                        </figure>
-                    </li>
+            <?php
+            // Photographs first, then press clippings ('document') under their own heading, shown whole.
+            $photo_sets = array_values(array_filter([
+                ['title' => '', 'items' => array_values(array_filter($album['photos'], fn ($p) => empty($p['document'])))],
+                ['title' => 'Press Reports', 'items' => array_values(array_filter($album['photos'], fn ($p) => !empty($p['document'])))],
+            ], fn ($set) => $set['items']));
+            $photo_first = true;
+            ?>
+            <div data-lightbox-group>
+                <?php foreach ($photo_sets as $set): ?>
+                    <?php if ($set['title'] !== '' && count($photo_sets) > 1): ?>
+                        <h2 class="gallery-page__subtitle"><?= e($set['title']) ?></h2>
+                    <?php endif; ?>
+                    <ul class="photo-grid photo-grid--count-<?= min(count($set['items']), 3) ?><?= $set['title'] !== '' ? ' photo-grid--documents' : '' ?>">
+                        <?php foreach ($set['items'] as $photo): ?>
+                            <li class="photo-grid__item">
+                                <figure>
+                                    <a class="photo-grid__link" href="<?= e($photo['src']) ?>-1600.jpg" data-lightbox data-caption="<?= e($photo['caption'] ?? '') ?>">
+                                        <img src="<?= e($photo['src']) ?>-600.jpg" width="600" height="400"
+                                             <?= $photo_first ? 'fetchpriority="high"' : 'loading="lazy"' ?>
+                                             alt="<?= e($photo['alt'] ?? '') ?>">
+                                        <span class="photo-grid__zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                                    </a>
+                                    <?php if (!empty($photo['caption'])): ?>
+                                        <figcaption class="photo-grid__caption"><?= e($photo['caption']) ?></figcaption>
+                                    <?php endif; ?>
+                                </figure>
+                            </li>
+                            <?php $photo_first = false; ?>
+                        <?php endforeach; ?>
+                    </ul>
                 <?php endforeach; ?>
-            </ul>
+            </div>
         <?php else: ?>
             <div class="gallery-empty">
                 <?php if (!empty($album['designation'])): ?>
