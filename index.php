@@ -19,7 +19,18 @@ $social_focus = [
     'Prevention of human trafficking', 'Drug awareness', 'Health and wellness', 'Community development',
 ];
 
-$vision_pillars = ['Knowledge', 'Technology', 'Governance', 'Empathy', 'Integrity'];
+// Photo row in the Social Initiatives section, in display order. Files are
+// assets/images/home-highlights/home-highlight-N-600.webp (N = position).
+// 'focus' is the object-position that keeps every person in the square crop.
+$social_photos = [
+    ['w' => 687, 'h' => 600, 'focus' => '42% 50%', 'alt' => 'Daksh Jain with two dignitaries presenting a framed painting of Lord Jagannath, beside the national flag'],
+    ['w' => 600, 'h' => 884, 'focus' => '50% 18%', 'alt' => 'Daksh Jain standing with two dignitaries between two national flags'],
+    ['w' => 600, 'h' => 641, 'focus' => '50% 0%',  'alt' => 'Post by Narendra Modi, 30 August 2025, showing the Prime Minister greeting guests, Daksh Jain among them'],
+    ['w' => 600, 'h' => 600, 'focus' => '50% 30%', 'alt' => 'Daksh Jain shaking hands with a dignitary in front of a wooden panelled wall'],
+    ['w' => 606, 'h' => 600, 'focus' => '50% 40%', 'alt' => 'Daksh Jain honouring a dignitary with a pink stole in an office'],
+];
+
+$vision_pillars =['Knowledge', 'Technology', 'Governance', 'Empathy', 'Integrity'];
 
 // Photographs shown in the About carousel (numbers in assets/images/gallery/).
 $featured_photos = [22, 2, 101, 15, 5];
@@ -200,6 +211,25 @@ require __DIR__ . '/includes/header.php';
                         <?php endforeach; ?>
                     </ul>
                 </div>
+            </div>
+        </div>
+
+        <?php /* Five photographs in a row, in the order supplied (originals: ../Homepage section 6/photo-1…5.webp) */ ?>
+        <div class="carousel carousel--row reveal" role="group" aria-roledescription="carousel" aria-label="Photographs from public life" data-carousel>
+            <ul class="carousel__track" tabindex="0" aria-label="Photographs from public life: scroll or use the arrow keys" data-carousel-track>
+                <?php foreach ($social_photos as $photo_index => $photo): ?>
+                    <li class="carousel__slide">
+                        <img src="assets/images/home-highlights/home-highlight-<?= $photo_index + 1 ?>-600.webp"
+                             width="<?= (int) $photo['w'] ?>" height="<?= (int) $photo['h'] ?>" loading="lazy"
+                             style="object-position: <?= e($photo['focus']) ?>"
+                             alt="<?= e($photo['alt']) ?>">
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <div class="carousel__controls" hidden data-carousel-controls>
+                <button class="carousel__button" type="button" aria-label="Previous photograph" data-carousel-prev><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+                <span class="carousel__status" aria-live="polite" data-carousel-status></span>
+                <button class="carousel__button" type="button" aria-label="Next photograph" data-carousel-next><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             </div>
         </div>
     </div>

@@ -1034,6 +1034,53 @@ h3 {
     aspect-ratio: 1 / 1;
 }
 
+/* One line of photographs: five across on desktop, a slider below that */
+.carousel--row {
+    margin-top: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+    padding-top: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+    border-top: 1px solid var(--rule);
+}
+
+.carousel--row .carousel__slide {
+    width: 78%;
+    aspect-ratio: 1 / 1;
+    padding: 0.5rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 2px rgba(15, 31, 56, 0.06), 0 8px 24px -12px rgba(15, 31, 56, 0.25);
+}
+
+.carousel--row .carousel__slide img {
+    transition: transform 0.6s var(--ease);
+}
+
+.carousel--row .carousel__slide {
+    overflow: hidden;
+}
+
+@media (hover: hover) {
+    .carousel--row .carousel__slide:hover img {
+        transform: scale(1.03);
+    }
+}
+
+@media (min-width: 576px) {
+    .carousel--row .carousel__slide { width: calc((100% - 1rem) / 2); }
+}
+
+@media (min-width: 768px) {
+    .carousel--row .carousel__slide { width: calc((100% - 2rem) / 3); }
+}
+
+@media (min-width: 992px) {
+    .carousel--row .carousel__track { gap: 1.25rem; }
+    .carousel--row .carousel__slide { width: calc((100% - 5rem) / 5); }
+}
+
+.carousel--row .carousel__controls {
+    justify-content: center;
+}
+
 .carousel__controls {
     display: flex;
     align-items: center;

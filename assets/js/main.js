@@ -152,6 +152,8 @@
 
         var update = function () {
             var max = track.scrollWidth - track.clientWidth;
+            // Nothing to scroll (all photos fit in one line): no buttons needed
+            controls.hidden = max <= 2;
             var first = Math.min(slides.length, Math.round(track.scrollLeft / step()) + 1);
             var visible = Math.max(1, Math.round(track.clientWidth / step()));
             var last = track.scrollLeft >= max - 2 ? slides.length : Math.min(slides.length, first + visible - 1);

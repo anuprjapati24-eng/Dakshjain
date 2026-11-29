@@ -148,6 +148,8 @@ To remove a photo from the site, delete its file from `gallery/`. Photos carry n
 | `secretariat-reflection-*` | Zoshua Colah | https://unsplash.com/photos/e3mU98_L2hU |
 | `research-reading-room-*` | Zoshua Colah | https://unsplash.com/photos/klbApl9mxr0 |
 
+`home-highlights/` holds the five photographs in the line below the homepage Social Initiatives section (`home-highlight-N-600.webp`, shortest side 600 px, shown in order N = 1–5; the untouched originals are in `../Homepage section 6/`). Their order, alt text and crop focus are set in `$social_photos` in `index.php`.
+
 `albums/` holds the photographs of the Meetings & Dignitaries and Social Initiatives galleries (see "Add a dignitary, an activity or photographs" above). The source file of each is noted beside its record in `content/albums.php`.
 
 `og-default.png` (1200 × 630) is the link-preview image: the name and tagline on navy, with no photograph. `favicon.svg` is a placeholder "DJ" monogram.
