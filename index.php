@@ -21,12 +21,10 @@ $social_focus = [
 
 $vision_pillars = ['Knowledge', 'Technology', 'Governance', 'Empathy', 'Integrity'];
 
-// Photographs shown in the About carousel, in order: numbers are photos in
-// assets/images/gallery/; arrays are photos 6-10, in the order supplied
+// Photographs shown in the About carousel, in the order supplied
 // (originals: ../Homepage section 6/photo-1...5.webp). 'focus' is the
 // object-position that keeps everyone in the 4:3 frame.
 $featured_photos = [
-    22, 2, 101, 15, 5,
     ['src' => 'assets/images/home-highlights/home-highlight-1-1200.webp', 'w' => 1200, 'h' => 1048, 'focus' => '50% 88%', 'alt' => 'Daksh Jain with two dignitaries presenting a framed painting of Lord Jagannath, beside the national flag'],
     ['src' => 'assets/images/home-highlights/home-highlight-2-1200.webp', 'w' => 1086, 'h' => 1600, 'focus' => '50% 13%', 'alt' => 'Daksh Jain standing with two dignitaries between two national flags'],
     ['src' => 'assets/images/home-highlights/home-highlight-3-1200.webp', 'w' => 1170, 'h' => 1250, 'focus' => '50% 0%',  'alt' => 'Post by Narendra Modi, 30 August 2025, showing the Prime Minister greeting guests, Daksh Jain among them'],
