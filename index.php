@@ -164,12 +164,17 @@ require __DIR__ . '/includes/header.php';
                 <p class="eyebrow">Policy &amp; Research</p>
                 <h2 class="section__title" id="research-heading">Research That Serves Society</h2>
                 <p class="statement">Good governance begins with good research.</p>
-                <figure class="framed">
-                    <img src="assets/images/committee-meeting-768.jpg"
-                         srcset="assets/images/committee-meeting-600.jpg 600w, assets/images/committee-meeting-768.jpg 768w"
-                         sizes="(min-width: 992px) 460px, 92vw"
-                         width="768" height="767" loading="lazy"
-                         alt="Daksh Jain seated with other members at a committee meeting table">
+                <figure class="framed framed--pair">
+                    <img src="assets/images/research-meeting-1-960.jpg"
+                         srcset="assets/images/research-meeting-1-600.jpg 600w, assets/images/research-meeting-1-960.jpg 960w"
+                         sizes="(min-width: 992px) 460px, (min-width: 576px) 46vw, 92vw"
+                         width="960" height="862" loading="lazy" style="object-position: 50% 45%"
+                         alt="Daksh Jain speaking at an Airport Advisory Committee meeting, seated among members at the conference table">
+                    <img src="assets/images/research-meeting-2-960.jpg"
+                         srcset="assets/images/research-meeting-2-600.jpg 600w, assets/images/research-meeting-2-960.jpg 960w"
+                         sizes="(min-width: 992px) 460px, (min-width: 576px) 46vw, 92vw"
+                         width="960" height="596" loading="lazy" style="object-position: 55% 50%"
+                         alt="Daksh Jain making a point during a meeting, seated at a table among other participants">
                 </figure>
             </div>
             <div class="col-lg-6 offset-lg-1 reveal">

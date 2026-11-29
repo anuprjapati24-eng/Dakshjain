@@ -607,6 +607,22 @@ h3 {
     border-color: var(--bronze-light);
 }
 
+/* Two photographs in one frame: stacked in a narrow column, side by side when the column is full width */
+.framed--pair {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.framed--pair img {
+    aspect-ratio: 3 / 2;
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .framed--pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .framed--wide img {
     aspect-ratio: 3 / 2;
 }
