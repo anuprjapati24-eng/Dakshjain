@@ -71,8 +71,17 @@ require __DIR__ . '/includes/header.php';
             <p class="note gallery-page__note"><?= e($album['note']) ?></p>
         <?php endif; ?>
 
+        <?php foreach ($album['links'] ?? [] as $album_link): ?>
+            <?php if (preg_match('#^https://#i', $album_link['url'] ?? '')): ?>
+                <p class="note gallery-page__note gallery-page__link">
+                    <?= e($album_link['text'] ?? '') ?>
+                    <a class="link-arrow" href="<?= e($album_link['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($album_link['label'] ?? 'View post') ?> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                </p>
+            <?php endif; ?>
+        <?php endforeach; ?>
+
         <?php if ($album['photos']): ?>
-            <ul class="photo-grid photo-grid--count-<?= min(count($album['photos']), 3) ?>" data-lightbox-group>
+            <ul class="photo-grid photo-grid--count-<?= min(count($album['photos']), 3) ?><?= !empty($album['documents']) ? ' photo-grid--documents' : '' ?>" data-lightbox-group>
                 <?php foreach ($album['photos'] as $i => $photo): ?>
                     <li class="photo-grid__item">
                         <figure>

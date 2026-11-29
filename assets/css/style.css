@@ -2637,6 +2637,30 @@ a.speech-cover:hover .speech-cover__play,
     aspect-ratio: auto;
 }
 
+/* Press clippings and other documents: shown whole on a tinted page, never cropped */
+.photo-grid--documents .photo-grid__link {
+    aspect-ratio: 3 / 4;
+    padding: 0.75rem;
+    border: 1px solid var(--rule);
+}
+
+.photo-grid--documents .photo-grid__link img {
+    object-fit: contain;
+    object-position: center;
+}
+
+@media (min-width: 992px) {
+    .photo-grid--documents.photo-grid--count-3 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+}
+
+.gallery-page__link .link-arrow {
+    display: inline-flex;
+    margin-top: 0.5rem;
+}
+
 .photo-grid__link img {
     width: 100%;
     height: 100%;

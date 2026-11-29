@@ -19,6 +19,9 @@
  *   'portrait'     optional official portrait: a .jpg under assets/images/albums/
  *                  (a monogram is shown without one)
  *   'note'         optional remark shown on the gallery page
+ *   'links'        optional list of ['text', 'label', 'url' (https only)]: a short
+ *                  paragraph with a link, e.g. to a social-media post
+ *   'documents'    optional; true for press clippings, shown whole instead of cropped
  *   'photos'       list of photographs, in display order. Each:
  *                    'src'      path without the size suffix; the folder holds
  *                               <src>-600.jpg (thumbnail) and <src>-1600.jpg (full size)
@@ -123,13 +126,37 @@ return [
         'title'   => 'Airport Advisory Committee — Goa Airport',
         'summary' => 'The Airports Authority of India, Ministry of Civil Aviation, nominated Daksh Jain as a member of the Airport Advisory Committee and gave him charge of Goa Airport, as reported in Dainik Uday Vani.',
         'venue'   => 'Goa Airport',
-        'note'    => 'Photographs of the Airport Advisory Committee meeting at Goa Airport will be added here. The press report of the nomination is shown meanwhile.',
+        'note'    => 'Photographs of the Airport Advisory Committee meeting at Goa Airport will be added here. The press reports of the nomination and the meeting are shown meanwhile.',
+        'links'   => [
+            [
+                'text'  => 'Daksh Jain shared an update on attending the Airport Advisory Committee meeting of the Ministry of Civil Aviation at Goa International Airport on 22 September 2022.',
+                'label' => 'View the post on Facebook',
+                'url'   => 'https://www.facebook.com/share/1EwgnPhezi/',
+            ],
+        ],
+        'documents' => true, // press clippings: shown whole, not cropped
         'photos'  => [
             // Source: Arogye health mela/WhatsApp Image 2026-11-15 at 7.12.18 PM.jpeg
             [
                 'src'     => 'assets/images/albums/goa-airport-committee/goa-airport-committee-1',
                 'alt'     => 'Dainik Uday Vani clipping in Hindi with a photograph of Daksh Jain, headlined “Daksh Jain nominated member in the Ministry of Civil Aviation”',
                 'caption' => 'Press report, Dainik Uday Vani: nomination to the Airport Advisory Committee with charge of Goa Airport',
+            ],
+            // Sources: ../Goa Airport/press-1.webp to press-3.webp, in the order supplied
+            [
+                'src'     => 'assets/images/albums/goa-airport-committee/goa-airport-committee-2',
+                'alt'     => 'Hindi newspaper page headlined “Daksh Jain nominated member in the Ministry of Civil Aviation”, with photographs and a report on the Goa International Airport Advisory Committee meeting',
+                'caption' => 'Press report: nomination to the Airport Advisory Committee and the Goa International Airport Advisory Committee meeting',
+            ],
+            [
+                'src'     => 'assets/images/albums/goa-airport-committee/goa-airport-committee-3',
+                'alt'     => 'Rashtriya Sahara clipping in Hindi with a portrait of Daksh Jain, headlined “Daksh Jain nominated member in the Ministry of Civil Aviation”',
+                'caption' => 'Press report, Rashtriya Sahara (New Delhi): nomination to the Airport Advisory Committee with charge of Goa Airport',
+            ],
+            [
+                'src'     => 'assets/images/albums/goa-airport-committee/goa-airport-committee-4',
+                'alt'     => 'Praja Hitaishi Samachar clipping in Hindi dated 22 September 2022, headlined “Daksh Jain gave important suggestions at the Goa International Airport Advisory Committee meeting”',
+                'caption' => 'Press report, Praja Hitaishi Samachar, 22 September 2022: suggestions at the Goa International Airport Advisory Committee meeting',
             ],
         ],
     ],
