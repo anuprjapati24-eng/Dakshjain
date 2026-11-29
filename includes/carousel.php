@@ -15,11 +15,18 @@ $carousel_eager   = $carousel_eager ?? false; // load the first photo straight a
 ?>
 <div class="carousel carousel--<?= e($carousel_variant) ?>" role="group" aria-roledescription="carousel" aria-label="<?= e($carousel_label) ?>" data-carousel>
     <ul class="carousel__track" tabindex="0" aria-label="<?= e($carousel_label) ?>: scroll or use the arrow keys" data-carousel-track>
-        <?php foreach ($carousel_images as $carousel_index => $carousel_number): ?>
+        <?php foreach ($carousel_images as $carousel_index => $carousel_image): ?>
+            <?php
+            // An item is a gallery number, or a photo ['src', 'w', 'h', 'alt', 'focus' (object-position)]
+            $carousel_photo = is_array($carousel_image) && preg_match('#^assets/images/[a-z0-9/_-]+\.(jpg|webp)$#', $carousel_image['src'] ?? '')
+                ? $carousel_image
+                : ['src' => 'assets/images/gallery/image-' . (int) $carousel_image . '.jpg', 'w' => 600, 'h' => 600];
+            ?>
             <li class="carousel__slide">
-                <img src="assets/images/gallery/image-<?= (int) $carousel_number ?>.jpg" width="600" height="600"
+                <img src="<?= e($carousel_photo['src']) ?>" width="<?= (int) $carousel_photo['w'] ?>" height="<?= (int) $carousel_photo['h'] ?>"
                      <?= $carousel_eager && $carousel_index === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>
-                     alt="Daksh Jain, photograph <?= $carousel_index + 1 ?> of <?= $carousel_total ?>">
+                     <?php if (!empty($carousel_photo['focus'])): ?>style="object-position: <?= e($carousel_photo['focus']) ?>"<?php endif; ?>
+                     alt="<?= e($carousel_photo['alt'] ?? 'Daksh Jain, photograph ' . ($carousel_index + 1) . ' of ' . $carousel_total) ?>">
             </li>
         <?php endforeach; ?>
     </ul>
